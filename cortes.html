@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cortes | Barbería Elite</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body{
+      background:#111;
+      width: 100%;
+      color:white;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* HEADER */
+
+    header{
+
+      background:
+      linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+      url('https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+
+      padding:100px 20px;
+
+      text-align:center;
+
+    }
+
+    header h1{
+
+      font-size:70px;
+      color:#c59d5f;
+      margin-bottom:15px;
+      letter-spacing:3px;
+
+    }
+
+    /* TEXTO TYPEWRITER */
+
+    #typing{
+
+      font-size:22px;
+      color:#ddd;
+
+      max-width:700px;
+
+      margin:auto;
+      margin-bottom:30px;
+
+      min-height:60px;
+
+      border-right:3px solid #c59d5f;
+
+      overflow:hidden;
+
+      animation:blink .7s infinite;
+
+    }
+
+    @keyframes blink{
+
+      50%{
+        border-color:transparent;
+      }
+
+    }
+
+    /* BOTON */
+
+    .back{
+
+      display:inline-block;
+
+      margin-top:15px;
+
+      text-decoration:none;
+
+      background:#c59d5f;
+      color:white;
+
+      padding:14px 25px;
+
+      border-radius:8px;
+
+      font-weight:bold;
+
+      transition:
+      transform .3s ease,
+      background .3s ease,
+      box-shadow .3s ease;
+
+    }
+
+    .back:hover{
+
+      transform:
+      translateY(-5px)
+      scale(1.03);
+
+      background:#a37f47;
+
+      box-shadow:
+      0 10px 25px rgba(0,0,0,.5);
+
+    }
+
+    /* SECTION */
+
+    section{
+      padding:80px 10%;
+    }
+
+    /* GRID */
+
+    .cuts{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit, minmax(320px,1fr));
+
+      gap:30px;
+
+    }
+
+    /* TARJETAS */
+
+    .cut{
+
+      background:#1c1c1c;
+
+      border-radius:18px;
+
+      overflow:hidden;
+
+      transition:
+      transform .4s ease,
+      box-shadow .4s ease;
+
+    }
+
+    .cut:hover{
+
+      transform:
+      translateY(-10px)
+      scale(1.02);
+
+      box-shadow:
+      0 15px 35px rgba(0,0,0,.5);
+
+      background:#242424;
+
+    }
+
+    .cut img{
+
+      width:100%;
+      height:260px;
+      object-fit:cover;
+
+    }
+
+    .content{
+      padding:25px;
+    }
+
+    .cut-details{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      padding-bottom:18px;
+      border-bottom:1px solid rgba(197,157,95,.22);
+    }
+
+    .cut-description{
+      color:#d7d7d7;
+      line-height:1.65;
+      font-size:16px;
+      max-width:220px;
+    }
+
+    .cut-price{
+      flex-shrink:0;
+      padding:7px 12px;
+      border:1px solid rgba(197,157,95,.65);
+      border-radius:999px;
+      background:rgba(197,157,95,.12);
+      color:#f0cd91;
+      font-size:18px;
+      font-weight:700;
+      line-height:1.2;
+      box-shadow:0 5px 14px rgba(0,0,0,.2);
+    }
+
+    .content h3{
+
+      color:#c59d5f;
+      margin-bottom:12px;
+      font-size:28px;
+
+    }
+
+    .content p{
+
+      color:#ddd;
+      line-height:1.6;
+
+    }
+
+    @media(max-width:420px){
+      .cut-details{
+        flex-direction:column;
+        gap:12px;
+      }
+
+      .cut-description{
+        max-width:none;
+      }
+    }
+
+    /* BOTON WHATSAPP */
+
+    .btn{
+
+      display:inline-block;
+
+      margin-top:18px;
+
+      background:#25D366;
+      color:white;
+
+      text-decoration:none;
+
+      padding:13px 20px;
+
+      border-radius:8px;
+
+      font-weight:bold;
+
+      transition:
+      transform .3s ease,
+      box-shadow .3s ease;
+
+    }
+
+    .btn:hover{
+
+      transform:
+      translateY(-5px)
+      scale(1.03);
+
+      box-shadow:
+      0 10px 25px rgba(0,0,0,.5);
+
+    }
+
+    /* ANIMACIONES */
+
+    header,
+    .cut{
+
+      opacity:0;
+
+      transition:
+      opacity 1s ease,
+      transform 1s ease;
+
+    }
+
+    /* HEADER DESDE ARRIBA */
+
+    header{
+
+      transform:
+      translateY(-80px);
+
+    }
+
+    /* TARJETAS IMPARES DESDE IZQUIERDA */
+
+    .cut:nth-child(odd){
+
+      transform:
+      translateX(-120px);
+
+    }
+
+    /* TARJETAS PARES DESDE DERECHA */
+
+    .cut:nth-child(even){
+
+      transform:
+      translateX(120px);
+
+    }
+
+    /* MOSTRAR */
+
+    .show{
+
+      opacity:1 !important;
+
+      transform:
+      translateX(0px)
+      translateY(0px) !important;
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:45px;
+      }
+
+      #typing{
+        font-size:18px;
+      }
+
+    }
+    /* ========================= */
+/* TRANSICION ENTRE PAGINAS */
+/* ========================= */
+
+.modal-reserva{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(8px);
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+}
+
+.modal-content{
+    width:420px;
+    max-width:92%;
+    background:#181818;
+    padding:35px;
+    border:1px solid rgba(197,157,95,.35);
+    border-radius:22px;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.6);
+}
+
+.modal-content h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#c59d5f;
+}
+
+.modal-content label{
+    display:block;
+    color:#e8d0a2;
+    font-size:14px;
+    font-weight:bold;
+    margin:4px 0 7px;
+}
+
+.modal-content input,
+.modal-content select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:12px;
+    border:1px solid #383838;
+    background:#282828;
+    color:#fff;
+    font-size:15px;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+    border-color:#c59d5f;
+    outline:none;
+    box-shadow:0 0 0 3px rgba(197,157,95,.13);
+}
+
+.modal-content input[readonly]{
+    color:#e8d0a2;
+    background:#242017;
+}
+
+.modal-content button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#c59d5f,#d8b16a);
+    color:#111;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.modal-content button:hover{
+    background:#e0bc7a;
+    transform:translateY(-2px);
+}
+
+.cerrar{
+    position:absolute;
+    top:12px;
+    right:18px;
+    font-size:30px;
+    cursor:pointer;
+    color:#fff;
+    transition:.3s;
+}
+
+.cerrar:hover{
+    color:#c59d5f;
+    transform:rotate(90deg);
+}
+    /* ========================= */
+/* TRANSICION ENTRE PAGINAS */
+/* ========================= */
+
+body{
+
+  animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+  from{
+
+    opacity:0;
+    transform:translateY(20px);
+
+  }
+
+  to{
+
+    opacity:1;
+    transform:translateY(0px);
+
+  }
+
+}
+
+/* SALIDA */
+
+.fade-out{
+
+  animation:fadeOut .5s ease forwards;
+
+}
+
+@keyframes fadeOut{
+
+  to{
+
+    opacity:0;
+    transform:translateY(-20px);
+
+  }
+
+}
+
+body{
+
+  animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+  from{
+
+    opacity:0;
+    transform:translateY(20px);
+
+  }
+
+  to{
+
+    opacity:1;
+    transform:translateY(0px);
+
+  }
+
+}
+
+/* SALIDA */
+
+.fade-out{
+
+  animation:fadeOut .5s ease forwards;
+
+}
+
+@keyframes fadeOut{
+
+  to{
+
+    opacity:0;
+    transform:translateY(-20px);
+
+  }
+
+}
+
+/* ===========================
+   REDES SOCIALES
+=========================== */
+
+.social{
+
+    position:fixed;
+
+    right:22px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    z-index:9999;
+
+}
+
+/* BOTONES */
+
+.social a{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    font-size:24px;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+    position:relative;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        background .35s,
+        box-shadow .35s;
+
+    animation:aparecer .8s forwards;
+
+}
+
+/* Dirección de entrada */
+
+.social a:nth-child(1){
+
+    --inicio:80px;
+    animation-delay:.15s;
+
+}
+
+.social a:nth-child(2){
+
+    --inicio:-80px;
+    animation-delay:.30s;
+
+}
+
+.social a:nth-child(3){
+
+    --inicio:80px;
+    animation-delay:.45s;
+
+}
+
+.social a:nth-child(4){
+
+    --inicio:-80px;
+    animation-delay:.60s;
+
+}
+
+/* ÍCONOS */
+
+.social a i{
+
+    animation:flotar 3s ease-in-out infinite;
+
+}
+
+.social a:nth-child(2) i{
+
+    animation-delay:.2s;
+
+}
+
+.social a:nth-child(3) i{
+
+    animation-delay:.4s;
+
+}
+
+.social a:nth-child(4) i{
+
+    animation-delay:.6s;
+
+}
+
+/* Entrada */
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+        transform:translateX(var(--inicio));
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateX(0);
+
+    }
+
+}
+
+/* Flotación */
+
+@keyframes flotar{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+}
+
+/* Hover */
+
+.social a:hover{
+
+    transform:translateX(-10px) scale(1.12);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.45);
+
+}
+
+/* Glow */
+
+.social a::before{
+
+    content:"";
+
+    position:absolute;
+
+    border-radius:20px;
+
+    opacity:0;
+
+    transition:.3s;
+
+    z-index:-1;
+
+}
+
+/* Instagram */
+
+.instagram:hover{
+
+    background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);
+
+}
+
+.instagram:hover::before{
+
+    background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);
+
+    opacity:.55;
+
+    filter:blur(18px);
+
+}
+
+/* Facebook */
+
+.facebook:hover{
+
+    background:#1877F2;
+
+}
+
+.facebook:hover::before{
+
+    background:#1877F2;
+
+    opacity:.6;
+
+    filter:blur(18px);
+
+}
+
+/* TikTok */
+
+.tiktok:hover{
+
+    background:#000;
+
+}
+
+.tiktok:hover::before{
+
+    background:#25F4EE;
+
+    opacity:.8;
+
+    filter:blur(18px);
+
+}
+
+/* WhatsApp */
+
+.whatsapp:hover{
+
+    background:#25D366;
+
+}
+
+.whatsapp:hover::before{
+
+    background:#25D366;
+
+    opacity:.7;
+
+    filter:blur(18px);
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .social{
+
+        right:15px;
+
+        gap:12px;
+
+    }
+
+    .social a{
+
+        width:50px;
+
+        height:50px;
+
+        font-size:21px;
+
+    }
+
+}
+
+  </style>
+
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <h1>CORTES MÁS PEDIDOS</h1>
+
+    <p id="typing"></p>
+
+    <a href="index.html" class="back">
+      Volver al Inicio
+    </a>
+
+  </header>
+
+  <!-- CORTES -->
+
+  <section>
+
+    <div class="cuts">
+
+      <!-- 1 -->
+<div class="cut">
+
+    <img src="/img/Fade_Bajo.png">
+
+    <div class="content">
+
+        <h3>Fade Bajo</h3>
+
+        <div class="cut-details">
+          <p class="cut-description">Degradado limpio y elegante.</p>
+          <span class="cut-price">$150</span>
+        </div>
+
+        <a href="#" class="btn reservar-btn">
+            Reservar cita
+        </a>
+
+    </div>
+
+</div>
+
+      <!-- 2 -->
+      <div class="cut">
+
+    <img src="/img/Mid_Fade.png">
+
+    <div class="content">
+
+        <h3>Mid Fade</h3>
+
+        <div class="cut-details">
+          <p class="cut-description">Uno de los estilos más populares.</p>
+          <span class="cut-price">$150</span>
+        </div>
+
+        <a href="#" class="btn reservar-btn">
+            Reservar cita
+        </a>
+
+    </div>
+
+</div>
+
+      <!-- 3 -->
+
+      <div class="cut">
+
+        <img src="/img/Taper_Fade.png" target="_blank">
+
+        <div class="content">
+
+          <h3>Taper Fade</h3>
+
+          <div class="cut-details">
+            <p class="cut-description">Elegancia y limpieza con degradado suave.</p>
+            <span class="cut-price">$150</span>
+          </div>
+
+          <a href="#" class="btn reservar-btn">
+            Reservar cita
+          </a>
+
+        </div>
+      </div>
+
+      <!-- 4 -->
+
+      <div class="cut">
+
+        <img src="img/French_Crop.png" target="_blank">
+
+        <div class="content">
+
+          <h3>French Crop</h3>
+
+          <div class="cut-details">
+            <p class="cut-description">Corte moderno con textura y fleco corto.</p>
+            <span class="cut-price">$180</span>
+          </div>
+
+          <a href="#" class="btn reservar-btn">
+            Reservar cita
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- 5 -->
+
+      <div class="cut">
+
+        <img src="img/Buzz_Cut.png">
+
+        <div class="content">
+
+          <h3>Buzz Cut</h3>
+
+          <div class="cut-details">
+            <p class="cut-description">Minimalista, fresco y fácil de mantener.</p>
+            <span class="cut-price">$150</span>
+          </div>
+
+          <a href="#" class="btn reservar-btn">
+            Reservar cita
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- 6 -->
+
+      <div class="cut">
+
+        <img src="img/Pompadour.png">
+
+        <div class="content">
+
+          <h3>Pompadour</h3>
+
+          <div class="cut-details">
+            <p class="cut-description">Corte clásico con gran volumen y presencia.</p>
+            <span class="cut-price">$150</span>
+          </div>
+
+          <a href="#" class="btn reservar-btn">
+            Reservar cita
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+    <div class="modal-reserva" id="modalReserva">
+      <div class="modal-content">
+
+        <span class="cerrar">&times;</span>
+
+        <h2>Reservar cita</h2>
+
+        <form id="formReserva">
+
+            <input type="text" id="nombre" placeholder="Nombre" minlength="2" title="Introduce al menos 2 caracteres" required>
+            <input type="text" id="apellido" placeholder="Apellido" minlength="2" title="Introduce al menos 2 caracteres" required>
+            <input type="tel" id="telefono" placeholder="Teléfono" inputmode="numeric" minlength="10" pattern="[0-9]{10,}" title="Introduce al menos 10 números" required>
+
+            <input type="text" id="corte" readonly>
+
+            <label for="barbero">Elige a tu barbero</label>
+            <select id="barbero">
+                <option value="">Por asignar</option>
+                <option value="Juan Pérez">Juan Pérez — Especialista en Fades</option>
+                <option value="Luis Hernández">Luis Hernández — Barba y Perfilado</option>
+                <option value="Carlos Ramírez">Carlos Ramírez — Estilos Clásicos</option>
+            </select>
+
+            <input type="date" id="fecha" required>
+            <select id="hora" required>
+                <option value="">Selecciona una hora</option>
+            </select>
+
+            <button type="submit">
+                Reservar
+            </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- REDES SOCIALES -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<div class="social">
+
+    <a href="https://www.instagram.com/r.jozemaria"
+       target="_blank"
+       class="instagram"
+       title="Instagram">
+
+        <i class="fab fa-instagram"></i>
+
+    </a>
+
+    <a href="https://www.facebook.com/rodrigo.josemaria.56"
+       target="_blank"
+       class="facebook"
+       title="Facebook">
+
+        <i class="fab fa-facebook-f"></i>
+
+    </a>
+
+    <a href="https://www.tiktok.com/@rd.fotografia"
+       target="_blank"
+       class="tiktok"
+       title="TikTok">
+
+        <i class="fab fa-tiktok"></i>
+
+    </a>
+
+    <a href="https://wa.me/5217131148591?text=Hola%20me%20interesa%20un%20corte"
+       target="_blank"
+       class="whatsapp"
+       title="WhatsApp">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+</div>
+  <!-- JAVASCRIPT -->
+  <script>
+
+  // TEXTO ESCRIBIENDOSE
+
+  const text =
+  "Descubre los cortes más pedidos en Morelos y encuentra tu próximo estilo.";
+
+  let index = 0;
+
+  function writeText(){
+
+    if(index < text.length){
+
+      document.getElementById("typing").innerHTML += text.charAt(index);
+
+      index++;
+
+      setTimeout(writeText, 40);
+
+    }
+
+  }
+
+  writeText();
+
+  // ANIMACIONES SIEMPRE ACTIVAS
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add("show");
+
+      }else{
+
+        // AL SALIR DE PANTALLA
+        // SE RESETEA
+
+        entry.target.classList.remove("show");
+
+      }
+
+    });
+
+  }, {
+    threshold:0.2
+  });
+
+  const hiddenElements =
+  document.querySelectorAll("header, .cut");
+
+  hiddenElements.forEach((el) => observer.observe(el));
+
+  // TRANSICION ENTRE PAGINAS
+
+  document.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", function(e){
+
+      const href = this.getAttribute("href");
+
+      // SOLO LINKS INTERNOS
+      if(
+        href &&
+        !href.startsWith("http") &&
+        !href.startsWith("#")
+      ){
+
+        e.preventDefault();
+
+        document.body.classList.add("fade-out");
+
+        setTimeout(() => {
+
+          window.location.href = href;
+
+        }, 400);
+
+      }
+
+    });
+
+  });
+  const modal = document.getElementById("modalReserva");
+const cerrar = document.querySelector(".cerrar");
+const inputCorte = document.getElementById("corte");
+
+// Abrir formulario
+document.querySelectorAll(".reservar-btn").forEach(btn => {
+
+    btn.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        const corte =
+        this.closest(".content").querySelector("h3").textContent;
+
+        inputCorte.value = corte;
+
+        modal.style.display = "flex";
+
+    });
+
+});
+
+// Cerrar
+cerrar.onclick = () => {
+    modal.style.display = "none";
+}
+
+window.onclick = (e)=>{
+    if(e.target===modal){
+        modal.style.display="none";
+    }
+}
+
+const horas=[
+"09:00",
+"10:00",
+"11:00",
+"12:00",
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00",
+"19:00"
+];
+
+const selectHora=document.getElementById("hora");
+
+document.getElementById("fecha").min = new Date().toISOString().split("T")[0];
+
+document.getElementById("telefono").addEventListener("input", function(){
+    this.value = this.value.replace(/\D/g, "");
+});
+
+[document.getElementById("nombre"), document.getElementById("apellido")].forEach(campo => {
+    campo.addEventListener("input", function(){
+        this.setCustomValidity(this.value.trim().length < 2 ? "Introduce al menos 2 caracteres." : "");
+    });
+});
+
+async function cargarHorasDisponibles(){
+    const fecha = document.getElementById("fecha").value;
+    const barbero = document.getElementById("barbero").value || "Por asignar";
+    selectHora.innerHTML = '<option value="">Selecciona una hora</option>';
+    if (!fecha) return;
+
+    try {
+        const parametros = new URLSearchParams({ fecha, barbero });
+        const respuesta = await fetch(`horas_ocupadas.php?${parametros}`);
+        const resultado = await respuesta.json();
+        if (!respuesta.ok || !resultado.ok) throw new Error(resultado.mensaje);
+
+        horas.filter(hora => !resultado.horas.includes(hora)).forEach(hora => {
+            const option = document.createElement("option");
+            option.value = hora;
+            option.textContent = hora;
+            selectHora.appendChild(option);
+        });
+
+        if (selectHora.options.length === 1) {
+            selectHora.options[0].textContent = "No hay horarios disponibles";
+        }
+    } catch (error) {
+        selectHora.options[0].textContent = "No se pudo consultar disponibilidad";
+    }
+}
+
+document.getElementById("fecha").addEventListener("change", cargarHorasDisponibles);
+document.getElementById("barbero").addEventListener("change", cargarHorasDisponibles);
+
+document.getElementById("formReserva").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const nombre=document.getElementById("nombre").value;
+    const apellido=document.getElementById("apellido").value;
+    const telefono=document.getElementById("telefono").value;
+    const corte=document.getElementById("corte").value;
+    const barbero=document.getElementById("barbero").value || "Por asignar";
+    const fecha=document.getElementById("fecha").value;
+    const hora=document.getElementById("hora").value;
+
+    const mensaje=`Hola, quiero reservar una cita.
+
+👤 Nombre: ${nombre} ${apellido}
+📞 Teléfono: ${telefono}
+✂️ Corte: ${corte}
+💈 Barbero: ${barbero}
+📅 Fecha: ${fecha}
+🕒 Hora: ${hora}`;
+
+    const ventanaWhatsApp = window.open("", "_blank");
+    try {
+        const respuesta = await fetch("guardar_cita.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nombre, apellido, telefono, servicio: corte, barbero, fecha, hora })
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok || !resultado.ok) throw new Error(resultado.mensaje || "No fue posible guardar la cita.");
+    } catch (error) {
+        if (ventanaWhatsApp) ventanaWhatsApp.close();
+        alert(error.message || "No fue posible guardar la cita.");
+        await cargarHorasDisponibles();
+        return;
+    }
+
+    const urlWhatsApp = `https://wa.me/5217131148591?text=${encodeURIComponent(mensaje)}`;
+    if (ventanaWhatsApp) ventanaWhatsApp.location.href = urlWhatsApp;
+    else window.open(urlWhatsApp, "_blank");
+
+    this.reset();
+
+    modal.style.display="none";
+
+});
+
+// Abrir automáticamente el formulario cuando viene desde Cortes
+
+window.addEventListener("load",()=>{
+
+    const params=new URLSearchParams(window.location.search);
+
+    const corte=params.get("corte");
+
+    if(corte){
+
+        modal.style.display="flex";
+
+        document.getElementById("corte").value=corte;
+
+        history.replaceState({},document.title,window.location.pathname);
+
+        }
+
+      });
+
+    </script>
+
+  </body>
+</html>
